@@ -31,8 +31,8 @@
   --accent-solid-card: linear-gradient(145deg, #1d4ed8, #0f172a);
 
   /* Giant Watermark Color */
-  --watermark-color: rgba(30, 58, 138, 0.7);
-  --watermark-stroke: rgba(59, 130, 246, 0.5);
+  --watermark-color: #1e3a8a;
+  --watermark-stroke: #2563eb;
 
   /* Typography Colors */
   --text-primary: #f8fafc;
@@ -68,6 +68,7 @@
 }
 
 /* ---------- Crimson Red Theme (Exact Rayhan Poster Palette) ---------- */
+[data-palette="red"],
 [data-theme="red"] {
   --bg-primary: #07070a;
   --bg-secondary: #0f0d11;
@@ -85,8 +86,8 @@
   --accent-border: rgba(225, 29, 72, 0.24);
   --accent-solid-card: linear-gradient(145deg, #9f1239, #3f0917);
 
-  --watermark-color: rgba(159, 18, 57, 0.78);
-  --watermark-stroke: rgba(244, 63, 94, 0.55);
+  --watermark-color: #991424;
+  --watermark-stroke: #b91c1c;
 
   --text-accent: #fb7185;
   --border-hover: rgba(225, 29, 72, 0.45);
@@ -524,17 +525,17 @@ section[id] {
   overflow: hidden;
 }
 
-/* Giant "PORTFOLIO" Condensed Letters across the top background — Extra Tall */
+/* Giant "PORTFOLIO" Condensed Letters across the top background — Solid & Extra Tall */
 .hero-giant-watermark {
   position: absolute;
-  top: 25px;
+  top: 15px;
   left: 50%;
-  transform: translate(-50%, 0) scale(0.97, 2.2);
+  transform: translate(-50%, 0) scale(0.98, 2.55);
   transform-origin: top center;
   font-family: var(--font-condensed);
-  font-size: clamp(8.5rem, 23vw, 24rem);
-  line-height: 0.7;
-  letter-spacing: clamp(-2px, -0.2vw, 4px);
+  font-size: clamp(9.5rem, 24vw, 26rem);
+  line-height: 0.68;
+  letter-spacing: clamp(-2px, -0.1vw, 2px);
   font-weight: 900;
   text-transform: uppercase;
   white-space: nowrap;
@@ -542,8 +543,8 @@ section[id] {
   z-index: 1;
   user-select: none;
   color: var(--watermark-color);
-  -webkit-text-stroke: 1.5px var(--watermark-stroke);
-  text-shadow: 0 0 100px var(--accent-glow);
+  -webkit-text-stroke: 1px var(--watermark-stroke);
+  text-shadow: 0 4px 60px rgba(0, 0, 0, 0.9), 0 0 80px var(--accent-glow);
   transition: color 0.4s var(--ease), -webkit-text-stroke 0.4s var(--ease);
 }
 
@@ -556,7 +557,7 @@ section[id] {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-top: clamp(220px, 32vh, 360px);
+  padding-top: clamp(240px, 35vh, 380px);
   padding-bottom: 20px;
 }
 
@@ -737,14 +738,15 @@ section[id] {
 /* Fading Bottom Gradient Seamlessly into Background */
 .hero-portrait-img {
   width: 100%;
-  height: clamp(540px, 72vh, 740px);
+  height: clamp(560px, 75vh, 780px);
   object-fit: cover;
   object-position: top center;
   display: block;
-  mask-image: linear-gradient(to bottom, black 65%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 98%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, black 45%, transparent 92%), linear-gradient(to bottom, black 65%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, black 45%, transparent 92%), linear-gradient(to bottom, black 65%, transparent 98%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
   filter: contrast(1.08) saturate(1.05);
-  border-radius: 20px 20px 0 0;
 }
 
 /* Floating Cluster Status Badge on the Photo */
@@ -790,32 +792,48 @@ section[id] {
 /* Sparkle Floating Quote */
 .hero-sparkle-quote {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-body);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--text-muted);
-  max-width: 200px;
+  max-width: 220px;
 }
 
 .hero-sparkle-quote .sparkle-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--accent);
-  font-size: 1.1rem;
-  line-height: 1;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px var(--accent-subtle);
 }
 
 /* Vertical Stats Block matching Rayhan Aditya reference! */
 .hero-stat-block {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 14px;
 }
 
 .hero-stat-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-stat-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .hero-stat-num {

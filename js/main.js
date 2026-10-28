@@ -114,14 +114,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const applyPalette = (palette) => {
     if (palette === 'red') {
-      document.documentElement.setAttribute('data-theme', 'red');
+      document.documentElement.setAttribute('data-palette', 'red');
       if (paletteToggle) {
         paletteToggle.style.background = '#e11d48';
         paletteToggle.title = 'Current: Crimson Red (Click for Electric Blue)';
       }
     } else {
-      // Default blue
-      document.documentElement.removeAttribute('data-theme');
+      document.documentElement.setAttribute('data-palette', 'blue');
       if (paletteToggle) {
         paletteToggle.style.background = '#3b82f6';
         paletteToggle.title = 'Current: Electric Blue (Click for Crimson Red)';
@@ -164,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       const scroll = window.scrollY;
       if (scroll < 1200) {
-        giantWatermark.style.transform = `translate(-50%, ${scroll * 0.12}px) scale(0.97, 2.2)`;
+        giantWatermark.style.transform = `translate(-50%, ${scroll * 0.12}px) scale(0.98, 2.55)`;
       }
     }, { passive: true });
   }
