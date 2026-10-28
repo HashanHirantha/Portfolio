@@ -144,9 +144,11 @@ input, textarea {
   padding: 0 24px;
 }
 
-.section {
+.section,
+section[id] {
   padding: var(--section-py) 0;
   position: relative;
+  scroll-margin-top: 80px;
 }
 
 .section-header {
