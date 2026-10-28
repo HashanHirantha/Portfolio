@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       const scroll = window.scrollY;
       if (scroll < 1200) {
-        giantWatermark.style.transform = `translate(-50%, ${scroll * 0.12}px) scale(0.98, 2.55)`;
+        giantWatermark.style.transform = `translateX(-50%) translateY(${scroll * 0.12}px) scale(1, 2.15)`;
       }
     }, { passive: true });
   }

@@ -31,8 +31,8 @@
   --accent-solid-card: linear-gradient(145deg, #1d4ed8, #0f172a);
 
   /* Giant Watermark Color */
-  --watermark-color: #1e3a8a;
-  --watermark-stroke: #2563eb;
+  --watermark-color: rgba(30, 64, 175, 0.42);
+  --watermark-stroke: rgba(59, 130, 246, 0.65);
 
   /* Typography Colors */
   --text-primary: #f8fafc;
@@ -86,8 +86,8 @@
   --accent-border: rgba(225, 29, 72, 0.24);
   --accent-solid-card: linear-gradient(145deg, #9f1239, #3f0917);
 
-  --watermark-color: #991424;
-  --watermark-stroke: #b91c1c;
+  --watermark-color: rgba(185, 28, 28, 0.45);
+  --watermark-stroke: rgba(225, 29, 72, 0.72);
 
   --text-accent: #fb7185;
   --border-hover: rgba(225, 29, 72, 0.45);
@@ -518,66 +518,67 @@ section[id] {
 .hero-poster {
   position: relative;
   min-height: 100vh;
-  padding-top: 80px;
-  padding-bottom: 0px;
+  padding-top: 72px;
+  padding-bottom: 20px;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
 }
 
-/* Giant "PORTFOLIO" Condensed Letters across the top background — Solid & Extra Tall */
+/* Giant "PORTFOLIO" Condensed Letters across the top background — Solid, Tall & Symmetrically Centered */
 .hero-giant-watermark {
   position: absolute;
-  top: 15px;
+  top: 36px;
   left: 50%;
-  transform: translate(-50%, 0) scale(0.98, 2.55);
+  transform: translateX(-50%) scale(1, 2.15);
   transform-origin: top center;
   font-family: var(--font-condensed);
-  font-size: clamp(9.5rem, 24vw, 26rem);
-  line-height: 0.68;
-  letter-spacing: clamp(-2px, -0.1vw, 2px);
+  font-size: clamp(3.6rem, 13.8vw, 15.2rem);
+  line-height: 0.74;
+  letter-spacing: clamp(1px, 0.22vw, 5px);
   font-weight: 900;
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
   z-index: 1;
   user-select: none;
+  text-align: center;
   color: var(--watermark-color);
-  -webkit-text-stroke: 1px var(--watermark-stroke);
+  -webkit-text-stroke: 1.5px var(--watermark-stroke);
   text-shadow: 0 4px 60px rgba(0, 0, 0, 0.9), 0 0 80px var(--accent-glow);
   transition: color 0.4s var(--ease), -webkit-text-stroke 0.4s var(--ease);
 }
 
-/* Main Hero Grid: Positioned Down to let the Tall Letters dominate the upper space */
+/* Main Hero Grid: Raised Up so all crucial details (bio, status tag, 3 buttons, stats) are clearly visible */
 .hero-poster-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr 0.45fr;
   align-items: flex-end;
-  gap: 24px;
+  gap: 20px;
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-top: clamp(240px, 35vh, 380px);
-  padding-bottom: 20px;
+  padding-top: clamp(24px, 4vh, 60px);
+  padding-bottom: 12px;
 }
 
-/* --- Left Column: Info & Typography Positioned Lower Down --- */
+/* --- Left Column: Info & Typography Elevated for Immediate Visibility --- */
 .hero-left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   z-index: 4;
   margin-top: auto;
-  padding-bottom: 24px;
+  padding-bottom: 8px;
 }
 
 /* Cursive "Hello, I'm" */
 .hero-cursive {
   font-family: var(--font-script);
-  font-size: clamp(2.5rem, 3.8vw, 3.4rem);
+  font-size: clamp(2rem, 3.2vw, 3rem);
   color: var(--accent-light);
   line-height: 1;
-  margin-bottom: -10px;
+  margin-bottom: -6px;
   letter-spacing: 1px;
 }
 
@@ -588,12 +589,12 @@ section[id] {
 /* Massive Condensed Name "HASHAN HIRANTHA" */
 .hero-poster-name {
   font-family: var(--font-condensed);
-  font-size: clamp(4.8rem, 8.5vw, 8.4rem);
-  line-height: 0.84;
+  font-size: clamp(3.6rem, 6.2vw, 6.2rem);
+  line-height: 0.86;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #ffffff;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
 }
 
@@ -605,21 +606,21 @@ section[id] {
 /* Accent Subtitle Badge */
 .hero-role-title {
   font-family: var(--font-condensed);
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--accent);
   line-height: 1.1;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 /* Typed Subtitle with Cursor */
 .hero-typed-container {
   font-family: var(--font-mono);
-  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
   color: var(--text-secondary);
-  margin-bottom: 18px;
-  min-height: 26px;
+  margin-bottom: 12px;
+  min-height: 22px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -646,28 +647,28 @@ section[id] {
 
 /* Bio Paragraph */
 .hero-poster-bio {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
-  line-height: 1.65;
+  line-height: 1.55;
   max-width: 440px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 /* Status Pill: "AVAILABLE WORLDWIDE" */
 .hero-status-tag {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
+  gap: 8px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--text-secondary);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   backdrop-filter: blur(10px);
 }
 
@@ -683,20 +684,25 @@ section[id] {
 .hero-actions-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+.hero-actions-row .btn {
+  padding: 10px 18px;
+  font-size: 0.78rem;
 }
 
 .hero-social-strip {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .hero-social-strip a {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -727,7 +733,7 @@ section[id] {
 .hero-portrait-frame {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
   border-radius: 0;
   overflow: visible;
   border: none;
@@ -735,38 +741,36 @@ section[id] {
   box-shadow: none;
 }
 
-/* Fading Bottom Gradient Seamlessly into Background */
+/* Clean Transparent Cutout Mask - Preserves Full Blazer, University Crest & Hands */
 .hero-portrait-img {
   width: 100%;
-  height: clamp(560px, 75vh, 780px);
-  object-fit: cover;
-  object-position: top center;
+  height: clamp(480px, 66vh, 650px);
+  object-fit: contain;
+  object-position: bottom center;
   display: block;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, black 45%, transparent 92%), linear-gradient(to bottom, black 65%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 38%, black 45%, transparent 92%), linear-gradient(to bottom, black 65%, transparent 98%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-  filter: contrast(1.08) saturate(1.05);
+  mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
+  filter: contrast(1.05) saturate(1.03) drop-shadow(0 15px 35px rgba(0, 0, 0, 0.7));
 }
 
 /* Floating Cluster Status Badge on the Photo */
 .hero-photo-tag {
   position: absolute;
-  bottom: 15px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 10px 18px;
-  background: rgba(10, 10, 16, 0.85);
+  padding: 7px 15px;
+  background: rgba(10, 10, 16, 0.88);
   backdrop-filter: blur(12px);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 1px;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
 }
@@ -783,27 +787,27 @@ section[id] {
 .hero-right-stats {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 28px;
   z-index: 4;
   margin-top: auto;
-  padding-bottom: 35px;
+  padding-bottom: 20px;
 }
 
 /* Sparkle Floating Quote */
 .hero-sparkle-quote {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 0.8rem;
+  line-height: 1.4;
   color: var(--text-muted);
-  max-width: 220px;
+  max-width: 210px;
 }
 
 .hero-sparkle-quote .sparkle-icon {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
@@ -811,7 +815,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   flex-shrink: 0;
   box-shadow: 0 0 10px var(--accent-subtle);
 }
@@ -820,14 +824,14 @@ section[id] {
 .hero-stat-block {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .hero-stat-row {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding-bottom: 12px;
+  gap: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -838,11 +842,11 @@ section[id] {
 
 .hero-stat-num {
   font-family: var(--font-condensed);
-  font-size: clamp(2.4rem, 3.8vw, 3.2rem);
+  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
   font-weight: 800;
   line-height: 0.9;
   color: var(--accent);
-  min-width: 70px;
+  min-width: 60px;
   letter-spacing: -1px;
 }
 
@@ -1677,8 +1681,22 @@ section[id] {
     display: flex;
   }
 
+  .hero-poster {
+    min-height: auto;
+    padding-top: 90px;
+    padding-bottom: 50px;
+  }
+
+  .hero-giant-watermark {
+    font-size: clamp(2.8rem, 15vw, 5.5rem);
+    top: 60px;
+    transform: translateX(-50%) scale(1, 1.6);
+  }
+
   .hero-poster-grid {
     grid-template-columns: 1fr;
+    padding-top: 10px;
+    gap: 32px;
   }
 
   .hero-portrait-wrap {
