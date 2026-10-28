@@ -31,8 +31,8 @@
   --accent-solid-card: linear-gradient(145deg, #1d4ed8, #0f172a);
 
   /* Giant Watermark Color */
-  --watermark-color: rgba(59, 130, 246, 0.14);
-  --watermark-stroke: rgba(59, 130, 246, 0.25);
+  --watermark-color: rgba(30, 58, 138, 0.7);
+  --watermark-stroke: rgba(59, 130, 246, 0.5);
 
   /* Typography Colors */
   --text-primary: #f8fafc;
@@ -85,8 +85,8 @@
   --accent-border: rgba(225, 29, 72, 0.24);
   --accent-solid-card: linear-gradient(145deg, #9f1239, #3f0917);
 
-  --watermark-color: rgba(225, 29, 72, 0.18);
-  --watermark-stroke: rgba(225, 29, 72, 0.3);
+  --watermark-color: rgba(159, 18, 57, 0.78);
+  --watermark-stroke: rgba(244, 63, 94, 0.55);
 
   --text-accent: #fb7185;
   --border-hover: rgba(225, 29, 72, 0.45);
@@ -112,8 +112,8 @@
   --accent-border: rgba(37, 99, 235, 0.2);
   --accent-solid-card: linear-gradient(145deg, #1e40af, #1e293b);
 
-  --watermark-color: rgba(37, 99, 235, 0.06);
-  --watermark-stroke: rgba(37, 99, 235, 0.12);
+  --watermark-color: rgba(37, 99, 235, 0.16);
+  --watermark-stroke: rgba(37, 99, 235, 0.3);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -517,23 +517,24 @@ section[id] {
 .hero-poster {
   position: relative;
   min-height: 100vh;
-  padding-top: 100px;
-  padding-bottom: 60px;
+  padding-top: 80px;
+  padding-bottom: 0px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   overflow: hidden;
 }
 
-/* Giant "PORTFOLIO" Condensed Watermark across the entire background */
+/* Giant "PORTFOLIO" Condensed Letters across the top background — Extra Tall */
 .hero-giant-watermark {
   position: absolute;
-  top: 48%;
+  top: 25px;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, 0) scale(0.97, 2.2);
+  transform-origin: top center;
   font-family: var(--font-condensed);
-  font-size: clamp(8rem, 21.5vw, 24rem);
-  line-height: 0.8;
-  letter-spacing: -2px;
+  font-size: clamp(8.5rem, 23vw, 24rem);
+  line-height: 0.7;
+  letter-spacing: clamp(-2px, -0.2vw, 4px);
   font-weight: 900;
   text-transform: uppercase;
   white-space: nowrap;
@@ -541,37 +542,41 @@ section[id] {
   z-index: 1;
   user-select: none;
   color: var(--watermark-color);
-  -webkit-text-stroke: 1px var(--watermark-stroke);
-  text-shadow: 0 0 80px var(--accent-glow);
-  transition: color 0.4s var(--ease);
+  -webkit-text-stroke: 1.5px var(--watermark-stroke);
+  text-shadow: 0 0 100px var(--accent-glow);
+  transition: color 0.4s var(--ease), -webkit-text-stroke 0.4s var(--ease);
 }
 
-/* Main Hero Grid: Left Content | Center Photo | Right Floating Stats */
+/* Main Hero Grid: Positioned Down to let the Tall Letters dominate the upper space */
 .hero-poster-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr 0.45fr;
-  align-items: center;
-  gap: 20px;
+  align-items: flex-end;
+  gap: 24px;
   position: relative;
   z-index: 3;
   width: 100%;
+  padding-top: clamp(220px, 32vh, 360px);
+  padding-bottom: 20px;
 }
 
-/* --- Left Column: Info & Typography --- */
+/* --- Left Column: Info & Typography Positioned Lower Down --- */
 .hero-left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   z-index: 4;
+  margin-top: auto;
+  padding-bottom: 24px;
 }
 
 /* Cursive "Hello, I'm" */
 .hero-cursive {
   font-family: var(--font-script);
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-size: clamp(2.5rem, 3.8vw, 3.4rem);
   color: var(--accent-light);
   line-height: 1;
-  margin-bottom: 2px;
+  margin-bottom: -10px;
   letter-spacing: 1px;
 }
 
@@ -582,8 +587,8 @@ section[id] {
 /* Massive Condensed Name "HASHAN HIRANTHA" */
 .hero-poster-name {
   font-family: var(--font-condensed);
-  font-size: clamp(4.5rem, 8vw, 7.8rem);
-  line-height: 0.85;
+  font-size: clamp(4.8rem, 8.5vw, 8.4rem);
+  line-height: 0.84;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #ffffff;
@@ -708,45 +713,47 @@ section[id] {
   box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* --- Center Column: Cutout Portrait Presentation --- */
+/* --- Center Column: Cutout Portrait Anchored Directly at the Bottom --- */
 .hero-portrait-wrap {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  align-self: flex-end;
   z-index: 2;
 }
 
 .hero-portrait-frame {
   position: relative;
   width: 100%;
-  max-width: 420px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px var(--accent-subtle);
-  border: 1px solid var(--border-color);
-  background: #000;
+  max-width: 480px;
+  border-radius: 0;
+  overflow: visible;
+  border: none;
+  background: transparent;
+  box-shadow: none;
 }
 
-/* Fading Bottom Gradient & Subtle Color Overlay */
+/* Fading Bottom Gradient Seamlessly into Background */
 .hero-portrait-img {
   width: 100%;
-  height: 520px;
+  height: clamp(540px, 72vh, 740px);
   object-fit: cover;
   object-position: top center;
   display: block;
-  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
-  filter: contrast(1.05) saturate(1.05);
+  mask-image: linear-gradient(to bottom, black 65%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 98%);
+  filter: contrast(1.08) saturate(1.05);
+  border-radius: 20px 20px 0 0;
 }
 
 /* Floating Cluster Status Badge on the Photo */
 .hero-photo-tag {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  padding: 10px 16px;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 18px;
   background: rgba(10, 10, 16, 0.85);
   backdrop-filter: blur(12px);
   border: 1px solid var(--accent-border);
@@ -759,6 +766,7 @@ section[id] {
   align-items: center;
   gap: 10px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
 }
 
 .hero-photo-tag .tag-dot {
@@ -769,12 +777,14 @@ section[id] {
   box-shadow: 0 0 8px var(--accent);
 }
 
-/* --- Right Column: Floating Quote & Vertical Stats --- */
+/* --- Right Column: Floating Quote & Vertical Stats Positioned Lower Down --- */
 .hero-right-stats {
   display: flex;
   flex-direction: column;
   gap: 40px;
   z-index: 4;
+  margin-top: auto;
+  padding-bottom: 35px;
 }
 
 /* Sparkle Floating Quote */
