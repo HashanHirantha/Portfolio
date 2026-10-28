@@ -1,10 +1,11 @@
-/* ============================================
-   HASHAN HIRANTHA — Portfolio JavaScript
-   ============================================ */
+/* ==========================================================================
+   HASHAN HIRANTHA — PORTFOLIO JAVASCRIPT
+   Interactions: Typewriter, Scroll Parallax, Number Counters, Dual Theme & Palette
+   ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ---------- 1. Typed Text Animation ---------- */
+  /* ---------- 1. TypeWriter Effect for Hero Subtitle ---------- */
   class TypeWriter {
     constructor(element, words, waitTime = 2000) {
       this.element = element;
@@ -27,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       this.element.textContent = current.substring(0, this.charIndex);
 
-      let typeSpeed = this.isDeleting ? 40 : 80;
+      let typeSpeed = this.isDeleting ? 35 : 75;
 
       if (!this.isDeleting && this.charIndex === current.length) {
         typeSpeed = this.waitTime;
@@ -44,38 +45,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const typedEl = document.getElementById('typed-text');
   if (typedEl) {
-    const words = [
+    const roles = [
       'Full-Stack Developer',
       'Cloud Computing Enthusiast',
       'DevOps Explorer',
       'CS Undergraduate',
       'Open Source Contributor'
     ];
-    new TypeWriter(typedEl, words, 2200);
+    new TypeWriter(typedEl, roles, 2200);
   }
 
-  /* ---------- 2. Navbar Scroll Effect ---------- */
-  const navbar = document.querySelector('.navbar');
-  const handleNavScroll = () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
+  /* ---------- 2. Topbar Scroll Blur & Border ---------- */
+  const topbar = document.getElementById('topbar');
+  const handleScroll = () => {
+    if (window.scrollY > 40) {
+      topbar.classList.add('scrolled');
     } else {
-      navbar.classList.remove('scrolled');
+      topbar.classList.remove('scrolled');
     }
   };
-  window.addEventListener('scroll', handleNavScroll);
+  window.addEventListener('scroll', handleScroll, { passive: true });
 
-  /* ---------- 3. Active Section Tracking ---------- */
+  /* ---------- 3. Active Nav Link Tracking on Scroll ---------- */
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.navbar-links a');
+  const navLinks = document.querySelectorAll('.topbar-nav a');
 
-  const updateActiveLink = () => {
-    const scrollPos = window.scrollY + 200;
+  const updateActiveNav = () => {
+    const scrollPos = window.scrollY + 180;
 
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
 
       if (scrollPos >= top && scrollPos < top + height) {
         navLinks.forEach(link => {
@@ -87,116 +88,118 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   };
-  window.addEventListener('scroll', updateActiveLink);
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
 
-  /* ---------- 4. Mobile Menu ---------- */
-  const mobileToggle = document.querySelector('.mobile-toggle');
-  const mobileMenu = document.querySelector('.mobile-menu');
+  /* ---------- 4. Mobile Menu Toggle ---------- */
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
 
   if (mobileToggle && mobileMenu) {
     mobileToggle.addEventListener('click', () => {
-      mobileToggle.classList.toggle('active');
       mobileMenu.classList.toggle('active');
       document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
     });
 
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        mobileToggle.classList.remove('active');
         mobileMenu.classList.remove('active');
         document.body.style.overflow = '';
       });
     });
   }
 
-  /* ---------- 5. Theme Toggle ---------- */
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeIcon = themeToggle?.querySelector('.theme-icon');
-  const savedTheme = localStorage.getItem('theme') || 'dark';
+  /* ---------- 5. Palette Toggle: Electric Blue <-> Crimson Red (Rayhan Style) ---------- */
+  const paletteToggle = document.getElementById('palette-toggle');
+  const savedPalette = localStorage.getItem('portfolio-palette') || 'blue';
 
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  if (themeIcon) themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  const applyPalette = (palette) => {
+    if (palette === 'red') {
+      document.documentElement.setAttribute('data-theme', 'red');
+      if (paletteToggle) {
+        paletteToggle.style.background = '#e11d48';
+        paletteToggle.title = 'Current: Crimson Red (Click for Electric Blue)';
+      }
+    } else {
+      // Default blue
+      document.documentElement.removeAttribute('data-theme');
+      if (paletteToggle) {
+        paletteToggle.style.background = '#3b82f6';
+        paletteToggle.title = 'Current: Electric Blue (Click for Crimson Red)';
+      }
+    }
+    localStorage.setItem('portfolio-palette', palette);
+  };
+
+  applyPalette(savedPalette);
+
+  if (paletteToggle) {
+    paletteToggle.addEventListener('click', () => {
+      const current = localStorage.getItem('portfolio-palette') || 'blue';
+      const next = current === 'blue' ? 'red' : 'blue';
+      applyPalette(next);
+    });
+  }
+
+  /* ---------- 6. Theme Toggle: Dark / Light Mode ---------- */
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      if (themeIcon) themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+      if (current === 'light') {
+        const prevPalette = localStorage.getItem('portfolio-palette') || 'blue';
+        applyPalette(prevPalette);
+        if (themeIcon) themeIcon.textContent = '☀️';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        if (themeIcon) themeIcon.textContent = '🌙';
+      }
     });
   }
 
-  /* ---------- 6. Scroll Reveal Animation ---------- */
-  const revealElements = document.querySelectorAll('.reveal');
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        revealObserver.unobserve(entry.target);
+  /* ---------- 7. Parallax Watermark "PORTFOLIO" on Scroll ---------- */
+  const giantWatermark = document.getElementById('giantWatermark');
+  if (giantWatermark) {
+    window.addEventListener('scroll', () => {
+      const scroll = window.scrollY;
+      if (scroll < 1200) {
+        giantWatermark.style.transform = `translate(-50%, calc(-50% + ${scroll * 0.16}px))`;
       }
-    });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  });
+    }, { passive: true });
+  }
 
-  revealElements.forEach(el => revealObserver.observe(el));
-
-  /* ---------- 7. Counter Animation ---------- */
-  const counters = document.querySelectorAll('[data-count]');
+  /* ---------- 8. Animated Stat Counters ---------- */
+  const statNumbers = document.querySelectorAll('.hero-stat-num[data-target]');
 
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const el = entry.target;
-        const target = parseInt(el.getAttribute('data-count'));
-        const suffix = el.getAttribute('data-suffix') || '';
-        let current = 0;
-        const increment = target / 50;
-        const duration = 1600;
-        const stepTime = duration / 50;
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        let count = 0;
+        const duration = 1500;
+        const step = target / 40;
+        const stepTime = duration / 40;
 
-        const updateCounter = () => {
-          current += increment;
-          if (current >= target) {
-            el.textContent = target + suffix;
+        const timer = setInterval(() => {
+          count += step;
+          if (count >= target) {
+            el.textContent = `${target}+`;
+            clearInterval(timer);
           } else {
-            el.textContent = Math.ceil(current) + suffix;
-            setTimeout(updateCounter, stepTime);
+            el.textContent = `${Math.ceil(count)}+`;
           }
-        };
+        }, stepTime);
 
-        updateCounter();
         counterObserver.unobserve(el);
       }
     });
   }, { threshold: 0.5 });
 
-  counters.forEach(el => counterObserver.observe(el));
+  statNumbers.forEach(el => counterObserver.observe(el));
 
-  /* ---------- 8. Timeline Toggle ---------- */
-  const timelineToggleBtns = document.querySelectorAll('.timeline-toggle-btn');
-  const timelinePanels = document.querySelectorAll('.timeline-panel');
-
-  timelineToggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-target');
-
-      timelineToggleBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      timelinePanels.forEach(panel => {
-        panel.classList.remove('active');
-        if (panel.getAttribute('data-panel') === target) {
-          panel.classList.add('active');
-        }
-      });
-    });
-  });
-
-  /* ---------- 9. Smooth Scroll ---------- */
+  /* ---------- 9. Smooth Scroll with Error Protection ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const href = this.getAttribute('href');
@@ -213,72 +216,59 @@ document.addEventListener('DOMContentLoaded', () => {
           window.scrollTo({ top, behavior: 'smooth' });
         }
       } catch (err) {
-        // Ignored for invalid selectors
+        // Safe fallback
       }
     });
   });
 
-  /* ---------- 10. Back to Top ---------- */
-  const backToTop = document.querySelector('.back-to-top');
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 600) {
-      backToTop?.classList.add('visible');
-    } else {
-      backToTop?.classList.remove('visible');
-    }
-  });
-
+  /* ---------- 10. Floating Back-to-Top Button ---------- */
+  const backToTop = document.getElementById('backToTop');
   if (backToTop) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    }, { passive: true });
+
     backToTop.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
-  /* ---------- 11. Contact Form ---------- */
+  /* ---------- 11. Contact Form Interactive Handler ---------- */
   const contactForm = document.getElementById('contact-form');
-  const formSuccess = document.querySelector('.form-success');
+  const formSuccess = document.getElementById('form-success');
 
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      /* Collect form data */
       const formData = new FormData(contactForm);
       const data = Object.fromEntries(formData.entries());
-      console.log('Form submitted:', data);
+      console.log('Inquiry submitted:', data);
 
-      /* Show success message */
       contactForm.style.display = 'none';
       if (formSuccess) formSuccess.classList.add('show');
 
-      /* Reset after delay */
       setTimeout(() => {
         contactForm.reset();
-        contactForm.style.display = 'flex';
-        formSuccess.classList.remove('show');
+        contactForm.style.display = 'block';
+        if (formSuccess) formSuccess.classList.remove('show');
       }, 5000);
     });
   }
 
-  /* ---------- 12. Hero Staggered Animation ---------- */
-  const heroElements = document.querySelectorAll('.hero-animate');
-  heroElements.forEach((el, i) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    setTimeout(() => {
-      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-      el.style.opacity = '1';
-      el.style.transform = 'translateY(0)';
-    }, 200 + i * 120);
-  });
-
-  /* ---------- 13. Parallax Background Text ---------- */
-  const bgText = document.querySelector('.hero-bg-text');
-  if (bgText) {
-    window.addEventListener('scroll', () => {
-      const scroll = window.scrollY;
-      bgText.style.transform = `translate(-50%, calc(-50% + ${scroll * 0.15}px))`;
+  /* ---------- 12. CV Button Feedback ---------- */
+  const cvBtn = document.getElementById('download-cv');
+  if (cvBtn) {
+    cvBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
     });
   }
 
