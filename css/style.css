@@ -528,9 +528,9 @@ section[id] {
 /* Giant "PORTFOLIO" Condensed Letters across the top background — Solid, Tall & Symmetrically Centered */
 .hero-giant-watermark {
   position: absolute;
-  top: 36px;
+  top: clamp(86px, 11vh, 108px);
   left: 50%;
-  transform: translateX(-50%) scale(1, 2.15);
+  transform: translateX(-50%) scale(1, 1.95);
   transform-origin: top center;
   font-family: var(--font-condensed);
   font-size: clamp(3.6rem, 13.8vw, 15.2rem);
@@ -546,7 +546,7 @@ section[id] {
   color: var(--watermark-color);
   -webkit-text-stroke: 1.5px var(--watermark-stroke);
   text-shadow: 0 4px 60px rgba(0, 0, 0, 0.9), 0 0 80px var(--accent-glow);
-  transition: color 0.4s var(--ease), -webkit-text-stroke 0.4s var(--ease);
+  transition: color 0.4s var(--ease), -webkit-text-stroke 0.4s var(--ease), opacity 0.25s ease-out;
 }
 
 /* Main Hero Grid: Raised Up so all crucial details (bio, status tag, 3 buttons, stats) are clearly visible */
@@ -1689,8 +1689,8 @@ section[id] {
 
   .hero-giant-watermark {
     font-size: clamp(2.8rem, 15vw, 5.5rem);
-    top: 60px;
-    transform: translateX(-50%) scale(1, 1.6);
+    top: clamp(75px, 10vh, 90px);
+    transform: translateX(-50%) scale(1, 1.5);
   }
 
   .hero-poster-grid {

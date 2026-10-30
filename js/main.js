@@ -162,8 +162,16 @@ document.addEventListener('DOMContentLoaded', () => {
   if (giantWatermark) {
     window.addEventListener('scroll', () => {
       const scroll = window.scrollY;
-      if (scroll < 1200) {
-        giantWatermark.style.transform = `translateX(-50%) translateY(${scroll * 0.12}px) scale(1, 2.15)`;
+      const heroSection = document.getElementById('hero');
+      const heroHeight = heroSection ? heroSection.offsetHeight : 800;
+      if (scroll < heroHeight) {
+        const isMobile = window.innerWidth <= 768;
+        const scaleY = isMobile ? 1.5 : 1.95;
+        giantWatermark.style.transform = `translateX(-50%) translateY(${scroll * 0.08}px) scale(1, ${scaleY})`;
+        // Fade out as the user leaves the home page so it stays cleanly within the home hero
+        giantWatermark.style.opacity = `${Math.max(0, 1 - (scroll / (heroHeight * 0.55)))}`;
+      } else {
+        giantWatermark.style.opacity = '0';
       }
     }, { passive: true });
   }
