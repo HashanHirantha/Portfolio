@@ -528,9 +528,9 @@ section[id] {
 /* Giant "PORTFOLIO" Condensed Letters across the top background — Solid, Tall & Symmetrically Centered */
 .hero-giant-watermark {
   position: absolute;
-  top: clamp(86px, 11vh, 108px);
+  top: clamp(120px, 15vh, 150px);
   left: 50%;
-  transform: translateX(-50%) scale(1, 1.95);
+  transform: translateX(-50%) scale(1, 1.85);
   transform-origin: top center;
   font-family: var(--font-condensed);
   font-size: clamp(3.6rem, 13.8vw, 15.2rem);
@@ -1689,8 +1689,8 @@ section[id] {
 
   .hero-giant-watermark {
     font-size: clamp(2.8rem, 15vw, 5.5rem);
-    top: clamp(75px, 10vh, 90px);
-    transform: translateX(-50%) scale(1, 1.5);
+    top: clamp(80px, 11vh, 95px);
+    transform: translateX(-50%) scale(1, 1.45);
   }
 
   .hero-poster-grid {
