@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+docker-compose.yml
+remove_bg.py
+*.py
+*.md
+.vscode
+.idea
+Thumbs.db
+.DS_Store
+

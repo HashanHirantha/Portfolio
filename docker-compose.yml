@@ -1,0 +1,12 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio-website
+    ports:
+      # Format: "HOST_PORT:CONTAINER_PORT"
+      # Change 8080 to 80 if you prefer direct port 80 access
+      - "8080:80"
+    restart: unless-stopped
+
