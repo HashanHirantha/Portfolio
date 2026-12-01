@@ -17,3 +17,6 @@ Desktop.ini
 # Python cache
 __pycache__/
 *.pyc
+
+# Pages staging bundle
+_site/
