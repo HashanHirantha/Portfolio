@@ -55,7 +55,7 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Layout */
-  --container-max: 1240px;
+  --container-max: 1840px;
   --section-py: 84px;
   --radius: 14px;
   --radius-sm: 8px;
@@ -245,7 +245,7 @@ ul {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 3.5vw, 60px);
   position: relative;
   z-index: 2;
 }
@@ -627,9 +627,9 @@ section[id] {
   transform: translateX(-50%) scale(1, 1.55);
   transform-origin: top center;
   font-family: var(--font-condensed);
-  font-size: clamp(3.8rem, 15.2vw, 15.8rem);
+  font-size: clamp(4.2rem, 16.5vw, 19rem);
   line-height: 0.9;
-  letter-spacing: clamp(2px, 0.45vw, 10px);
+  letter-spacing: clamp(3px, 0.5vw, 12px);
   font-weight: 400;
   text-transform: uppercase;
   white-space: nowrap;
@@ -662,7 +662,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: min(650px, 58%);
+  max-width: min(760px, 58%);
   position: relative;
   z-index: 4;
 }
@@ -670,7 +670,7 @@ section[id] {
 /* Cursive "Hello, I'm" */
 .hero-cursive {
   font-family: var(--font-script);
-  font-size: clamp(1.95rem, 2.9vw, 2.75rem);
+  font-size: clamp(2rem, 3vw, 2.9rem);
   color: var(--accent-light);
   line-height: 1;
   margin-bottom: 4px;
@@ -684,7 +684,7 @@ section[id] {
 /* Massive Condensed Name "HASHAN HIRANTHA" */
 .hero-poster-name {
   font-family: var(--font-condensed);
-  font-size: clamp(3.3rem, 5.5vw, 5.6rem);
+  font-size: clamp(3.4rem, 5.8vw, 6.2rem);
   line-height: 0.92;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -742,11 +742,11 @@ section[id] {
 
 /* Bio Paragraph */
 .hero-poster-bio {
-  font-size: 0.94rem;
+  font-size: clamp(0.92rem, 1.05vw, 1.04rem);
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   max-width: 58ch;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 /* Status Pill: "AVAILABLE WORLDWIDE" */
@@ -821,7 +821,7 @@ section[id] {
 .hero-portrait-wrap {
   position: absolute;
   bottom: 0;
-  right: max(-36px, calc((100% - 1660px) / 2));
+  right: max(0px, calc((100% - var(--container-max)) / 2));
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
@@ -841,8 +841,9 @@ section[id] {
 /* Large Crisp Cutout Portrait Anchored to the Bottom-Right Corner */
 .hero-portrait-img {
   width: auto;
-  height: clamp(500px, 95vh, 960px);
+  height: clamp(520px, 95vh, 960px);
   max-width: none;
+  margin-right: clamp(-28px, -1.2vw, 0px);
   object-fit: contain;
   object-position: bottom right;
   display: block;
@@ -1846,6 +1847,7 @@ section[id] {
   .hero-portrait-img {
     height: clamp(380px, 54vh, 520px);
     max-width: 100%;
+    margin-right: 0;
     object-position: bottom center;
   }
 
