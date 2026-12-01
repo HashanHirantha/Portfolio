@@ -137,45 +137,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- 5. Palette Toggle: Electric Blue <-> Crimson Red (Rayhan Style) ---------- */
-  const paletteToggle = document.getElementById('palette-toggle');
-  const savedPalette = localStorage.getItem('portfolio-palette') || 'blue';
-
-  const applyPalette = (palette) => {
-    if (palette === 'red') {
-      document.documentElement.setAttribute('data-palette', 'red');
-      if (paletteToggle) {
-        paletteToggle.style.background = '#e11d48';
-        paletteToggle.title = 'Current: Crimson Red (Click for Electric Blue)';
-      }
-    } else {
-      document.documentElement.setAttribute('data-palette', 'blue');
-      if (paletteToggle) {
-        paletteToggle.style.background = '#3b82f6';
-        paletteToggle.title = 'Current: Electric Blue (Click for Crimson Red)';
-      }
-    }
-    localStorage.setItem('portfolio-palette', palette);
-  };
-
-  applyPalette(savedPalette);
-
-  if (paletteToggle) {
-    paletteToggle.addEventListener('click', () => {
-      const current = localStorage.getItem('portfolio-palette') || 'blue';
-      const next = current === 'blue' ? 'red' : 'blue';
-      applyPalette(next);
-    });
-  }
-
-  /* ---------- 6. Theme Toggle: Dark / Light Mode ---------- */
+  /* ---------- 5. Theme Toggle: Dark / Light Mode ---------- */
   const themeToggle = document.getElementById('theme-toggle');
-  const themeIcon = document.getElementById('theme-icon');
   const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
 
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
-    if (themeIcon) themeIcon.textContent = theme === 'light' ? '🌙' : '☀️';
+    if (themeToggle) {
+      const label = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.title = label;
+    }
     localStorage.setItem('portfolio-theme', theme);
   };
 
