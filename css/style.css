@@ -539,6 +539,7 @@ section[id] {
   min-width: 40px;
   min-height: 40px;
   padding: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .mobile-toggle span {
@@ -1838,8 +1839,8 @@ section[id] {
     flex-direction: column;
     align-items: stretch;
     min-height: auto;
-    padding-top: 84px;
-    padding-bottom: 44px;
+    padding-top: 72px;
+    padding-bottom: 40px;
   }
 
   .hero-portrait-wrap {
@@ -1849,20 +1850,27 @@ section[id] {
     order: -1;
     align-self: center;
     justify-content: center;
-    margin-bottom: 18px;
+    margin-top: -10px;
+    margin-bottom: 14px;
+  }
+
+  .hero-portrait-frame {
+    transform: translateX(-6.5%);
   }
 
   .hero-portrait-img {
-    height: clamp(360px, 52vh, 500px);
+    height: clamp(270px, 40vh, 380px);
     max-width: 100%;
     margin-right: 0;
-    transform: translateX(-6%);
+    transform: none;
     object-position: bottom center;
   }
 
   .hero-photo-tag {
-    bottom: 14px;
-    left: 50%;
+    bottom: 10px;
+    left: 56.5%;
+    padding: 5px 12px;
+    font-size: 0.66rem;
   }
 
   .hero-left {
@@ -1919,13 +1927,52 @@ section[id] {
   }
 
   .hero-giant-watermark {
-    font-size: clamp(2.8rem, 15vw, 5.5rem);
-    top: 80px;
-    transform: translateX(-50%) scale(1, 1.4);
+    font-size: clamp(3.8rem, 20vw, 6.4rem);
+    top: 68px;
+    letter-spacing: 2px;
+    transform: translateX(-50%) scale(1, 1.45);
   }
 
   .hero-portrait-img {
-    height: clamp(340px, 48vh, 420px);
+    height: clamp(250px, 36vh, 330px);
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-cursive {
+    font-size: clamp(1.6rem, 5.5vw, 2rem);
+  }
+
+  .hero-poster-name {
+    font-size: clamp(2.5rem, 11.5vw, 3.5rem);
+  }
+
+  .hero-role-title {
+    font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+  }
+
+  .hero-typed-container {
+    justify-content: center;
+    font-size: 0.82rem;
+  }
+
+  .hero-poster-bio {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.86rem;
+    margin-bottom: 12px;
+  }
+
+  .hero-status-tag {
+    margin-bottom: 12px;
+  }
+
+  .hero-actions-row {
+    justify-content: center;
+    margin-bottom: 16px;
   }
 
   .hero-actions-row .btn,
@@ -1936,6 +1983,11 @@ section[id] {
   .hero-social-strip a {
     width: 44px;
     height: 44px;
+  }
+
+  .hero-sparkle-quote {
+    justify-content: center;
+    text-align: left;
   }
 
   .contact-poster-form-card {
@@ -1965,33 +2017,32 @@ section[id] {
 
 @media (max-width: 600px) {
   .hero-stat-block {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .hero-stat-row {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--border-color);
-    padding-right: 0;
-    padding-bottom: 10px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 0 6px;
+    border-right: 1px solid var(--border-color);
   }
 
   .hero-stat-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    border-right: none;
+    padding-right: 0;
   }
 
   .hero-stat-num {
-    min-width: 58px;
-  }
-
-  .hero-stat-label br {
-    display: none;
+    font-size: clamp(1.6rem, 6.5vw, 2rem);
   }
 
   .hero-stat-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.8px;
     white-space: normal;
   }
 }
@@ -2032,18 +2083,14 @@ section[id] {
   }
 
   .hero-poster {
-    padding-top: 78px;
-    padding-bottom: 36px;
+    padding-top: 70px;
+    padding-bottom: 32px;
   }
 
   .hero-giant-watermark {
-    font-size: clamp(2.6rem, 15.5vw, 4.2rem);
-    top: 76px;
-    transform: translateX(-50%) scale(1, 1.35);
-  }
-
-  .hero-poster-name {
-    font-size: clamp(2.7rem, 12.5vw, 3.6rem);
+    font-size: clamp(3.5rem, 20vw, 5.4rem);
+    top: 66px;
+    transform: translateX(-50%) scale(1, 1.45);
   }
 
   .hero-actions-row .btn {
@@ -2053,6 +2100,17 @@ section[id] {
 
   .hero-actions-row #download-cv {
     flex: 1 1 auto;
+  }
+
+  .poster-header-link {
+    font-size: 0.75rem;
+  }
+
+  .project-poster-cat {
+    font-size: 0.62rem;
+    top: 10px;
+    right: 10px;
+    padding: 3px 10px;
   }
 
   .bento-card,

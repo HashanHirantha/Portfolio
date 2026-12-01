@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const heroSection = document.getElementById('hero');
       const heroHeight = heroSection ? heroSection.offsetHeight : 800;
       const vw = window.innerWidth;
-      const scaleY = vw <= 560 ? 1.35 : (vw <= 768 ? 1.4 : 1.55);
+      const scaleY = vw <= 768 ? 1.45 : 1.55;
       const translateY = prefersReducedMotion ? 0 : scroll * 0.08;
 
       if (scroll < heroHeight) {
