@@ -242,6 +242,7 @@ ul {
    3. LAYOUT & UTILITIES
    ========================================================================== */
 .container {
+  width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 24px;
@@ -426,7 +427,7 @@ section[id] {
   display: flex;
   align-items: center;
   justify-self: center;
-  gap: clamp(16px, 1.8vw, 26px);
+  gap: clamp(14px, 1.5vw, 22px);
 }
 
 .topbar-nav a {
@@ -602,11 +603,11 @@ section[id] {
 .hero-poster {
   position: relative;
   min-height: 100vh;
-  padding-top: 84px;
-  padding-bottom: 32px;
+  padding-top: 76px;
+  padding-bottom: 24px;
   display: flex;
   align-items: center;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .hero-poster::before {
@@ -621,14 +622,14 @@ section[id] {
 /* Giant "PORTFOLIO" Condensed Letters across the top background — High-Transparency Architectural Backdrop */
 .hero-giant-watermark {
   position: absolute;
-  top: clamp(82px, 10vh, 108px);
+  top: clamp(78px, 9.5vh, 102px);
   left: 50%;
   transform: translateX(-50%) scale(1, 1.55);
   transform-origin: top center;
   font-family: var(--font-condensed);
-  font-size: clamp(3.6rem, 13.8vw, 14.8rem);
+  font-size: clamp(3.8rem, 15.2vw, 15.8rem);
   line-height: 0.9;
-  letter-spacing: clamp(1px, 0.22vw, 5px);
+  letter-spacing: clamp(2px, 0.45vw, 10px);
   font-weight: 400;
   text-transform: uppercase;
   white-space: nowrap;
@@ -661,7 +662,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: min(610px, 56%);
+  max-width: min(580px, 56%);
   position: relative;
   z-index: 4;
 }
@@ -669,7 +670,7 @@ section[id] {
 /* Cursive "Hello, I'm" */
 .hero-cursive {
   font-family: var(--font-script);
-  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-size: clamp(1.85rem, 2.8vw, 2.6rem);
   color: var(--accent-light);
   line-height: 1;
   margin-bottom: 4px;
@@ -683,12 +684,12 @@ section[id] {
 /* Massive Condensed Name "HASHAN HIRANTHA" */
 .hero-poster-name {
   font-family: var(--font-condensed);
-  font-size: clamp(3.6rem, 6.2vw, 6.2rem);
-  line-height: 0.94;
+  font-size: clamp(3rem, 5.2vw, 5.4rem);
+  line-height: 0.92;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #ffffff;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
 }
 
@@ -700,20 +701,20 @@ section[id] {
 /* Accent Subtitle Badge */
 .hero-role-title {
   font-family: var(--font-condensed);
-  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--accent);
   line-height: 1.15;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 /* Typed Subtitle with Cursor */
 .hero-typed-container {
   font-family: var(--font-mono);
-  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+  font-size: clamp(0.82rem, 1.05vw, 0.92rem);
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   min-height: 22px;
   display: flex;
   align-items: center;
@@ -741,11 +742,11 @@ section[id] {
 
 /* Bio Paragraph */
 .hero-poster-bio {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
-  line-height: 1.65;
-  max-width: 52ch;
-  margin-bottom: 18px;
+  line-height: 1.55;
+  max-width: 54ch;
+  margin-bottom: 14px;
 }
 
 /* Status Pill: "AVAILABLE WORLDWIDE" */
@@ -753,16 +754,16 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: var(--radius-pill);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--text-secondary);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   backdrop-filter: blur(10px);
 }
 
@@ -778,14 +779,14 @@ section[id] {
 .hero-actions-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .hero-actions-row .btn {
-  padding: 10px 16px;
-  font-size: 0.75rem;
+  padding: 9px 14px;
+  font-size: 0.74rem;
   gap: 7px;
   white-space: nowrap;
 }
@@ -797,8 +798,8 @@ section[id] {
 }
 
 .hero-social-strip a {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -840,8 +841,8 @@ section[id] {
 /* Large Crisp Cutout Portrait Anchored to the Bottom-Right Corner */
 .hero-portrait-img {
   width: auto;
-  height: clamp(540px, 84vh, 800px);
-  max-width: 50vw;
+  height: clamp(460px, 82vh, 760px);
+  max-width: 48vw;
   object-fit: contain;
   object-position: bottom right;
   display: block;
@@ -853,16 +854,16 @@ section[id] {
 /* Floating Cluster Status Badge on the Photo */
 .hero-photo-tag {
   position: absolute;
-  bottom: 24px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 7px 15px;
+  padding: 6px 14px;
   background: rgba(10, 10, 16, 0.88);
   backdrop-filter: blur(12px);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 1px;
   color: var(--text-secondary);
   display: flex;
@@ -891,10 +892,10 @@ section[id] {
 .hero-metrics-footer {
   width: 100%;
   border-top: 1px solid var(--border-color);
-  padding-top: 20px;
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 /* Sparkle Floating Quote */
@@ -903,14 +904,14 @@ section[id] {
   align-items: center;
   gap: 10px;
   font-family: var(--font-body);
-  font-size: 0.84rem;
-  line-height: 1.45;
+  font-size: 0.82rem;
+  line-height: 1.4;
   color: var(--text-secondary);
 }
 
 .hero-sparkle-quote .sparkle-icon {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
@@ -918,24 +919,25 @@ section[id] {
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   flex-shrink: 0;
   box-shadow: 0 0 10px var(--accent-subtle);
 }
 
 /* Horizontal 3-Column Metrics Strip */
 .hero-stat-block {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
   width: 100%;
 }
 
 .hero-stat-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-right: 16px;
+  gap: 10px;
+  padding-right: 22px;
   border-right: 1px solid var(--border-color);
 }
 
@@ -946,7 +948,7 @@ section[id] {
 
 .hero-stat-num {
   font-family: var(--font-condensed);
-  font-size: clamp(2.1rem, 3vw, 2.7rem);
+  font-size: clamp(1.85rem, 2.6vw, 2.35rem);
   font-weight: 800;
   line-height: 0.9;
   color: var(--accent);
@@ -956,11 +958,12 @@ section[id] {
 
 .hero-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   line-height: 1.25;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1786,12 +1789,12 @@ section[id] {
    ========================================================================== */
 @media (max-width: 1200px) {
   .hero-left {
-    max-width: 540px;
+    max-width: min(530px, 55%);
   }
 
   .hero-portrait-img {
-    height: clamp(460px, 74vh, 640px);
-    max-width: 48vw;
+    height: clamp(440px, 74vh, 620px);
+    max-width: 46vw;
   }
 }
 
@@ -1914,15 +1917,17 @@ section[id] {
 
 @media (max-width: 600px) {
   .hero-stat-block {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .hero-stat-row {
+    width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--border-color);
     padding-right: 0;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
   }
 
   .hero-stat-row:last-child {
