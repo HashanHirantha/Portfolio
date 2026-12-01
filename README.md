@@ -1,6 +1,36 @@
 # Hashan Hirantha - Portfolio Website
 
-Static portfolio website built with HTML5, CSS3, and JavaScript, containerized with Docker & Nginx.
+Static portfolio website built with HTML5, CSS3, and JavaScript, ready for **GitHub Pages** (with custom `.me` domain support) and containerized deployment via **Docker & Nginx**.
+
+---
+
+## 🌐 Deploying on GitHub Pages
+
+1. Push the `main` branch to GitHub (`git push origin main`).
+2. Open your repository on GitHub (`HashanHirantha/Portfolio`) → **Settings** → **Pages**.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+4. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
+5. Your site will be live at `https://hashanhirantha.github.io/Portfolio/`.
+
+### Connecting a `.me` Domain (GitHub Student Developer Pack)
+
+1. Claim your free 1-year `.me` domain through **GitHub Education → Namecheap (`nc.me`)**.
+2. In your GitHub repo **Settings → Pages → Custom domain**, enter your `.me` domain (for example `yourdomain.me`) and click **Save** (GitHub automatically commits the `CNAME` file).
+3. In **Namecheap → Domain List → Manage → Advanced DNS**, remove default parking/URL redirect records and add:
+   - **4 `A` records** (`Host: @`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - **4 `AAAA` records** (`Host: @`, IPv6): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - **1 `CNAME` record** (`Host: www`): `hashanhirantha.github.io`
+4. Wait for DNS propagation, then enable **Enforce HTTPS** in **Settings → Pages**.
+
+---
+
+## 💻 Running Locally
+
+```bash
+python -m http.server 8000
+```
+
+Then open [http://localhost:8000](http://localhost:8000).
 
 ---
 
