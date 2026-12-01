@@ -662,7 +662,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: min(580px, 56%);
+  max-width: min(650px, 58%);
   position: relative;
   z-index: 4;
 }
@@ -670,7 +670,7 @@ section[id] {
 /* Cursive "Hello, I'm" */
 .hero-cursive {
   font-family: var(--font-script);
-  font-size: clamp(1.85rem, 2.8vw, 2.6rem);
+  font-size: clamp(1.95rem, 2.9vw, 2.75rem);
   color: var(--accent-light);
   line-height: 1;
   margin-bottom: 4px;
@@ -684,7 +684,7 @@ section[id] {
 /* Massive Condensed Name "HASHAN HIRANTHA" */
 .hero-poster-name {
   font-family: var(--font-condensed);
-  font-size: clamp(3rem, 5.2vw, 5.4rem);
+  font-size: clamp(3.3rem, 5.5vw, 5.6rem);
   line-height: 0.92;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -701,7 +701,7 @@ section[id] {
 /* Accent Subtitle Badge */
 .hero-role-title {
   font-family: var(--font-condensed);
-  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+  font-size: clamp(1.1rem, 1.45vw, 1.42rem);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--accent);
@@ -712,13 +712,13 @@ section[id] {
 /* Typed Subtitle with Cursor */
 .hero-typed-container {
   font-family: var(--font-mono);
-  font-size: clamp(0.82rem, 1.05vw, 0.92rem);
-  color: var(--text-secondary);
+  font-size: clamp(0.85rem, 1.08vw, 0.95rem);
+  color: var(--text-primary);
   margin-bottom: 10px;
   min-height: 22px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .hero-typed-container .typed-prompt {
@@ -742,10 +742,10 @@ section[id] {
 
 /* Bio Paragraph */
 .hero-poster-bio {
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   color: var(--text-secondary);
-  line-height: 1.55;
-  max-width: 54ch;
+  line-height: 1.6;
+  max-width: 58ch;
   margin-bottom: 14px;
 }
 
@@ -759,10 +759,10 @@ section[id] {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   margin-bottom: 14px;
   backdrop-filter: blur(10px);
 }
@@ -779,14 +779,14 @@ section[id] {
 .hero-actions-row {
   display: flex;
   align-items: center;
-  gap: 8px 10px;
+  gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
 
 .hero-actions-row .btn {
-  padding: 9px 14px;
-  font-size: 0.74rem;
+  padding: 10px 16px;
+  font-size: 0.76rem;
   gap: 7px;
   white-space: nowrap;
 }
@@ -798,8 +798,8 @@ section[id] {
 }
 
 .hero-social-strip a {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -821,7 +821,7 @@ section[id] {
 .hero-portrait-wrap {
   position: absolute;
   bottom: 0;
-  right: max(0px, calc((100% - 1600px) / 2));
+  right: max(-36px, calc((100% - 1660px) / 2));
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
@@ -841,8 +841,8 @@ section[id] {
 /* Large Crisp Cutout Portrait Anchored to the Bottom-Right Corner */
 .hero-portrait-img {
   width: auto;
-  height: clamp(460px, 82vh, 760px);
-  max-width: 48vw;
+  height: clamp(500px, 95vh, 960px);
+  max-width: none;
   object-fit: contain;
   object-position: bottom right;
   display: block;
@@ -854,8 +854,8 @@ section[id] {
 /* Floating Cluster Status Badge on the Photo */
 .hero-photo-tag {
   position: absolute;
-  bottom: 18px;
-  left: 50%;
+  bottom: 20px;
+  left: 55%;
   transform: translateX(-50%);
   padding: 6px 14px;
   background: rgba(10, 10, 16, 0.88);
@@ -865,7 +865,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 1px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -948,7 +948,7 @@ section[id] {
 
 .hero-stat-num {
   font-family: var(--font-condensed);
-  font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+  font-size: clamp(2.1rem, 2.8vw, 2.6rem);
   font-weight: 800;
   line-height: 0.9;
   color: var(--accent);
@@ -958,11 +958,11 @@ section[id] {
 
 .hero-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 1.4px;
   line-height: 1.25;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
@@ -1789,12 +1789,12 @@ section[id] {
    ========================================================================== */
 @media (max-width: 1200px) {
   .hero-left {
-    max-width: min(530px, 55%);
+    max-width: min(560px, 56%);
   }
 
   .hero-portrait-img {
-    height: clamp(440px, 74vh, 620px);
-    max-width: 46vw;
+    height: clamp(460px, 84vh, 720px);
+    max-width: 52vw;
   }
 }
 
@@ -1844,7 +1844,7 @@ section[id] {
   }
 
   .hero-portrait-img {
-    height: clamp(360px, 52vh, 480px);
+    height: clamp(380px, 54vh, 520px);
     max-width: 100%;
     object-position: bottom center;
   }
@@ -1892,7 +1892,7 @@ section[id] {
   }
 
   .hero-portrait-img {
-    height: 380px;
+    height: 400px;
   }
 
   .contact-poster-form-card {

@@ -48,11 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const typedEl = document.getElementById('typed-text');
   if (typedEl) {
     const roles = [
-      'Full-Stack Developer',
-      'Cloud Computing Enthusiast',
-      'DevOps Explorer',
-      'CS Undergraduate',
-      'Open Source Contributor'
+      'Cloud-Native & DevOps Explorer',
+      'Docker & CI/CD Builder',
+      'CS Undergraduate @ USJ',
+      'Open Source Contributor',
+      'Full-Stack Web Architect'
     ];
     if (prefersReducedMotion) {
       typedEl.textContent = roles[0];
