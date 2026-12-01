@@ -22,15 +22,14 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=3.1">
-
-  <!-- Devicons for skills -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="css/style.css?v=4.0">
 </head>
 
 <body>
 
-  <!-- ========== MINIMALIST TOP BAR (Rayhan Aditya Style) ========== -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ========== MINIMALIST TOP BAR ========== -->
   <header class="topbar" id="topbar">
     <div class="container">
       <!-- Left: Role Micro Text -->
@@ -40,7 +39,7 @@
       </a>
 
       <!-- Center: Nav Links -->
-      <nav class="topbar-nav">
+      <nav class="topbar-nav" aria-label="Primary navigation">
         <a href="#hero" class="active">Home</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
@@ -53,15 +52,15 @@
       <div class="topbar-right">
         <div class="topbar-status">
           <span>AVAILABLE FOR FREELANCE</span>
-          <span class="star-sparkle">✦</span>
+          <span class="star-sparkle" aria-hidden="true">✦</span>
         </div>
 
         <!-- Color Palette Toggle (Blue / Red) -->
-        <button class="palette-btn" id="palette-toggle" title="Toggle Blue / Crimson Red Theme" aria-label="Toggle Color Theme"></button>
+        <button type="button" class="palette-btn" id="palette-toggle" title="Toggle Blue / Crimson Red Theme" aria-label="Toggle Color Theme"></button>
 
         <!-- Dark / Light Theme Toggle -->
-        <button class="theme-switch-btn" id="theme-toggle" aria-label="Toggle Dark / Light Mode" title="Toggle Light/Dark Theme">
-          <span id="theme-icon">☀️</span>
+        <button type="button" class="theme-switch-btn" id="theme-toggle" aria-label="Toggle Dark / Light Mode" title="Toggle Light/Dark Theme">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
         </button>
 
         <!-- Mobile Menu Toggle -->
@@ -75,7 +74,7 @@
   </header>
 
   <!-- Mobile Overlay Menu -->
-  <div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
     <a href="#hero">Home</a>
     <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
@@ -84,25 +83,38 @@
     <a href="#contact">Contact</a>
   </div>
 
-  <!-- ========== HERO SECTION — EXACT RAYHAN ADITYA POSTER COMPOSITION ========== -->
+  <main id="main-content">
+
+  <!-- ========== HERO SECTION — RIGHT-ANCHORED LARGE PORTRAIT COMPOSITION ========== -->
   <section class="hero-poster" id="hero">
     <!-- Giant Condensed "PORTFOLIO" Watermark Background -->
     <div class="hero-giant-watermark" id="giantWatermark" aria-hidden="true">PORTFOLIO</div>
 
+    <!-- Right-Corner Cutout Portrait (Anchored Bottom-Right) -->
+    <div class="hero-portrait-wrap">
+      <div class="hero-portrait-frame">
+        <img src="assets/images/profile_transparent.png" alt="Hashan Hirantha - Full-Stack Developer &amp; Cloud Computing Enthusiast" class="hero-portrait-img" width="768" height="1024" fetchpriority="high">
+        <div class="hero-photo-tag">
+          <span class="tag-dot" aria-hidden="true"></span>
+          <span>cloud-cluster // status: ACTIVE</span>
+        </div>
+      </div>
+    </div>
+
     <div class="container">
       <div class="hero-poster-grid">
 
-        <!-- --- Left Column: Typography & Bio --- -->
+        <!-- --- Left Content Column: Typography, Actions & Integrated Metrics --- -->
         <div class="hero-left">
           <span class="hero-cursive">Hello, I'm</span>
           <h1 class="hero-poster-name">HASHAN<br>HIRANTHA</h1>
 
           <div class="hero-role-title">FULL-STACK DEVELOPER &amp; CLOUD ENTHUSIAST</div>
 
-          <div class="hero-typed-container">
-            <span class="typed-prompt">&gt;</span>
+          <div class="hero-typed-container" aria-live="off">
+            <span class="typed-prompt" aria-hidden="true">&gt;</span>
             <span id="typed-text"></span>
-            <span class="typed-cursor"></span>
+            <span class="typed-cursor" aria-hidden="true"></span>
           </div>
 
           <p class="hero-poster-bio">
@@ -110,62 +122,50 @@
           </p>
 
           <div class="hero-status-tag">
-            <span class="status-dot"></span>
+            <span class="status-dot" aria-hidden="true"></span>
             AVAILABLE WORLDWIDE
           </div>
 
           <div class="hero-actions-row">
             <a href="#projects" class="btn btn-primary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
               View Projects
             </a>
             <a href="#contact" class="btn btn-outline">Contact Me</a>
             <a href="#contact" class="btn btn-outline" id="download-cv">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download CV
             </a>
-          </div>
-
-          <div class="hero-social-strip">
-            <a href="https://github.com/HashanHirantha" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/hashan-hirantha-3945b7293" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- --- Center Column: Cutout Portrait Frame --- -->
-        <div class="hero-portrait-wrap">
-          <div class="hero-portrait-frame">
-            <img src="assets/images/profile_transparent.png" alt="Hashan Hirantha - Full-Stack Developer &amp; Cloud Computing Enthusiast" class="hero-portrait-img">
-            <div class="hero-photo-tag">
-              <span class="tag-dot"></span>
-              <span>cloud-cluster // status: ACTIVE</span>
+            <div class="hero-social-strip">
+              <a href="https://github.com/HashanHirantha" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/hashan-hirantha-3945b7293" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
             </div>
           </div>
-        </div>
 
-        <!-- --- Right Column: Floating Quote & Vertical Stats --- -->
-        <div class="hero-right-stats">
-          <div class="hero-sparkle-quote">
-            <span class="sparkle-icon">✦</span>
-            <span>Turning ideas into powerful digital cloud solutions.</span>
-          </div>
+          <!-- Integrated Metrics & Tagline Strip -->
+          <div class="hero-metrics-footer">
+            <div class="hero-sparkle-quote">
+              <span class="sparkle-icon" aria-hidden="true">✦</span>
+              <span>Turning ideas into powerful digital cloud solutions.</span>
+            </div>
 
-          <div class="hero-stat-block">
-            <div class="hero-stat-row">
-              <span class="hero-stat-num" data-target="21">21+</span>
-              <span class="hero-stat-label">REPOSITORIES<br>ON GITHUB</span>
-            </div>
-            <div class="hero-stat-row">
-              <span class="hero-stat-num" data-target="5">5+</span>
-              <span class="hero-stat-label">FEATURED<br>PROJECTS</span>
-            </div>
-            <div class="hero-stat-row">
-              <span class="hero-stat-num" data-target="2">2+</span>
-              <span class="hero-stat-label">LEADERSHIP<br>ROLES</span>
+            <div class="hero-stat-block">
+              <div class="hero-stat-row">
+                <span class="hero-stat-num" data-target="21">21+</span>
+                <span class="hero-stat-label">REPOSITORIES<br>ON GITHUB</span>
+              </div>
+              <div class="hero-stat-row">
+                <span class="hero-stat-num" data-target="5">5+</span>
+                <span class="hero-stat-label">FEATURED<br>PROJECTS</span>
+              </div>
+              <div class="hero-stat-row">
+                <span class="hero-stat-num" data-target="2">2+</span>
+                <span class="hero-stat-label">LEADERSHIP<br>ROLES</span>
+              </div>
             </div>
           </div>
         </div>
@@ -192,7 +192,7 @@
         <!-- Project 01: MediGuide -->
         <div class="project-poster-card">
           <div class="project-poster-media">
-            <img src="assets/images/projects/mediguide.jpg" alt="MediGuide Healthcare Application" loading="lazy">
+            <img src="assets/images/projects/mediguide.jpg" alt="MediGuide Healthcare Application" width="1376" height="768" loading="lazy">
             <span class="project-poster-cat">HEALTHCARE APP</span>
           </div>
           <div class="project-poster-bottom">
@@ -200,7 +200,7 @@
               <div class="project-id-title">
                 <span class="project-poster-num">01</span>
                 <div class="project-title-sub">
-                  <h4>MEDIGUIDE</h4>
+                  <h3>MEDIGUIDE</h3>
                   <span>HEALTHCARE PLATFORM</span>
                 </div>
               </div>
@@ -217,7 +217,7 @@
         <!-- Project 02: E-Commerce Website -->
         <div class="project-poster-card">
           <div class="project-poster-media">
-            <img src="assets/images/projects/ecommerce.jpg" alt="E-Commerce Website" loading="lazy">
+            <img src="assets/images/projects/ecommerce.jpg" alt="E-Commerce Website" width="1376" height="768" loading="lazy">
             <span class="project-poster-cat">E-COMMERCE</span>
           </div>
           <div class="project-poster-bottom">
@@ -225,7 +225,7 @@
               <div class="project-id-title">
                 <span class="project-poster-num">02</span>
                 <div class="project-title-sub">
-                  <h4>E-COMMERCE</h4>
+                  <h3>E-COMMERCE</h3>
                   <span>ONLINE SHOPPING STORE</span>
                 </div>
               </div>
@@ -242,7 +242,7 @@
         <!-- Project 03: Cinnamon Website -->
         <div class="project-poster-card">
           <div class="project-poster-media">
-            <img src="assets/images/projects/cinnamon.jpg" alt="Cinnamon Business Website" loading="lazy">
+            <img src="assets/images/projects/cinnamon.jpg" alt="Cinnamon Business Website" width="1376" height="768" loading="lazy">
             <span class="project-poster-cat">BUSINESS SHOWCASE</span>
           </div>
           <div class="project-poster-bottom">
@@ -250,7 +250,7 @@
               <div class="project-id-title">
                 <span class="project-poster-num">03</span>
                 <div class="project-title-sub">
-                  <h4>CINNAMON WEBSITE</h4>
+                  <h3>CINNAMON WEBSITE</h3>
                   <span>EXPORT SHOWCASE</span>
                 </div>
               </div>
@@ -268,9 +268,10 @@
     </div>
   </section>
 
-  <!-- ========== 3-COLUMN BENTO GRID: EDUCATION & SKILLS | WORK PROCESS | PHILOSOPHY ========== -->
+  <!-- ========== 3-COLUMN BENTO GRID: EXPERIENCE & SKILLS | WORK PROCESS | PHILOSOPHY ========== -->
   <section class="section" id="experience">
     <div class="container">
+      <h2 class="sr-only">Experience, Skills, and Work Process</h2>
       <div class="bento-poster-grid">
 
         <!-- Column 1: EDUCATION, LEADERSHIP & SKILLS -->
@@ -611,17 +612,17 @@
             <div class="form-group-row">
               <div class="form-field">
                 <label for="name">YOUR NAME</label>
-                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                <input type="text" id="name" name="name" placeholder="John Doe" autocomplete="name" required>
               </div>
               <div class="form-field">
                 <label for="email">YOUR EMAIL</label>
-                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" required>
               </div>
             </div>
 
             <div class="form-field">
               <label for="phone">MOBILE NUMBER</label>
-              <input type="tel" id="phone" name="phone" placeholder="+94 77 123 4567">
+              <input type="tel" id="phone" name="phone" placeholder="+94 77 123 4567" autocomplete="tel">
             </div>
 
             <div class="form-field">
@@ -634,7 +635,7 @@
             </button>
           </form>
 
-          <div class="form-success-alert" id="form-success">
+          <div class="form-success-alert" id="form-success" role="status" aria-live="polite">
             Thank you! Your message has been received. I'll get back to you shortly.
           </div>
         </div>
@@ -642,6 +643,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ========== FOOTER ========== -->
   <footer class="footer-poster">
@@ -659,11 +662,11 @@
   </footer>
 
   <!-- Floating Back to Top Button -->
-  <button class="back-to-top-btn" id="backToTop" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  <button type="button" class="back-to-top-btn" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
   <!-- JavaScript -->
-  <script src="js/main.js?v=3.1"></script>
+  <script src="js/main.js?v=4.0"></script>
 </body>
 </html>
