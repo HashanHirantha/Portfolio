@@ -43,6 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const typedEl = document.getElementById('typed-text');
   if (typedEl) {
     const roles = [
@@ -52,7 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'CS Undergraduate',
       'Open Source Contributor'
     ];
-    new TypeWriter(typedEl, roles, 2200);
+    if (prefersReducedMotion) {
+      typedEl.textContent = roles[0];
+    } else {
+      new TypeWriter(typedEl, roles, 2200);
+    }
   }
 
   /* ---------- 2. Topbar Scroll Blur & Border ---------- */
@@ -123,6 +129,12 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeMobileMenu);
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+        closeMobileMenu();
+      }
+    });
   }
 
   /* ---------- 5. Palette Toggle: Electric Blue <-> Crimson Red (Rayhan Style) ---------- */
@@ -184,10 +196,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const heroSection = document.getElementById('hero');
       const heroHeight = heroSection ? heroSection.offsetHeight : 800;
       const isMobile = window.innerWidth <= 768;
-      const scaleY = isMobile ? 1.4 : 1.65;
+      const scaleY = isMobile ? 1.4 : 1.55;
+      const translateY = prefersReducedMotion ? 0 : scroll * 0.08;
 
       if (scroll < heroHeight) {
-        giantWatermark.style.transform = `translateX(-50%) translateY(${scroll * 0.08}px) scale(1, ${scaleY})`;
+        giantWatermark.style.transform = `translateX(-50%) translateY(${translateY}px) scale(1, ${scaleY})`;
         // Fade out as the user leaves the home page so it stays cleanly within the home hero
         giantWatermark.style.opacity = `${Math.max(0, 1 - (scroll / (heroHeight * 0.55)))}`;
       } else {

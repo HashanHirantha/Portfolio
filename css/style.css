@@ -203,6 +203,41 @@ ul {
   color: #fff;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  border-radius: var(--radius-sm);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 /* ==========================================================================
    3. LAYOUT & UTILITIES
    ========================================================================== */
@@ -562,15 +597,15 @@ section[id] {
 }
 
 /* ==========================================================================
-   5. HERO SECTION — EXACT RAYHAN ADITYA POSTER COMPOSITION
+   5. HERO SECTION — RIGHT-CORNER LARGE PORTRAIT & EDITORIAL LEFT COLUMN
    ========================================================================== */
 .hero-poster {
   position: relative;
   min-height: 100vh;
   padding-top: 84px;
-  padding-bottom: 20px;
+  padding-bottom: 32px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   overflow: hidden;
 }
 
@@ -578,7 +613,7 @@ section[id] {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 68% 58% at 52% 46%, var(--accent-subtle), transparent 72%);
+  background: radial-gradient(ellipse 68% 58% at 62% 48%, var(--accent-subtle), transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -586,12 +621,12 @@ section[id] {
 /* Giant "PORTFOLIO" Condensed Letters across the top background — High-Transparency Architectural Backdrop */
 .hero-giant-watermark {
   position: absolute;
-  top: clamp(88px, 11vh, 112px);
+  top: clamp(82px, 10vh, 108px);
   left: 50%;
-  transform: translateX(-50%) scale(1, 1.65);
+  transform: translateX(-50%) scale(1, 1.55);
   transform-origin: top center;
   font-family: var(--font-condensed);
-  font-size: clamp(3.4rem, 12.8vw, 13.8rem);
+  font-size: clamp(3.6rem, 13.8vw, 14.8rem);
   line-height: 0.9;
   letter-spacing: clamp(1px, 0.22vw, 5px);
   font-weight: 400;
@@ -613,27 +648,22 @@ section[id] {
   text-shadow: none;
 }
 
-/* Main Hero Grid: Balanced 3-Column Composition */
+/* Main Hero Content Wrapper */
 .hero-poster-grid {
-  display: grid;
-  grid-template-columns: minmax(380px, 1.06fr) minmax(300px, 1fr) minmax(220px, 0.84fr);
-  align-items: flex-end;
-  gap: 24px;
+  display: block;
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-top: clamp(20px, 3.5vh, 48px);
-  padding-bottom: 0;
 }
 
-/* --- Left Column: Info & Typography Elevated for Immediate Visibility --- */
+/* --- Left Column: Typography, Actions & Integrated Metrics --- */
 .hero-left {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: min(610px, 56%);
+  position: relative;
   z-index: 4;
-  margin-top: auto;
-  padding-bottom: 16px;
 }
 
 /* Cursive "Hello, I'm" */
@@ -711,11 +741,11 @@ section[id] {
 
 /* Bio Paragraph */
 .hero-poster-bio {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.55;
-  max-width: 440px;
-  margin-bottom: 16px;
+  line-height: 1.65;
+  max-width: 52ch;
+  margin-bottom: 18px;
 }
 
 /* Status Pill: "AVAILABLE WORLDWIDE" */
@@ -750,12 +780,12 @@ section[id] {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .hero-actions-row .btn {
-  padding: 9px 14px;
-  font-size: 0.74rem;
+  padding: 10px 16px;
+  font-size: 0.75rem;
   gap: 7px;
   white-space: nowrap;
 }
@@ -763,12 +793,12 @@ section[id] {
 .hero-social-strip {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hero-social-strip a {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -786,44 +816,44 @@ section[id] {
   box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* --- Center Column: Cutout Portrait Anchored Directly at the Bottom --- */
+/* --- Right-Corner Anchored Cutout Portrait --- */
 .hero-portrait-wrap {
-  position: relative;
+  position: absolute;
+  bottom: 0;
+  right: max(0px, calc((100% - 1600px) / 2));
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: flex-end;
-  align-self: flex-end;
   z-index: 2;
+  pointer-events: none;
 }
 
 .hero-portrait-frame {
   position: relative;
-  width: 100%;
-  max-width: 440px;
-  border-radius: 0;
+  width: auto;
   overflow: visible;
   border: none;
   background: transparent;
   box-shadow: none;
 }
 
-/* Clean Transparent Cutout Mask - Preserves Full Blazer, University Crest & Hands */
+/* Large Crisp Cutout Portrait Anchored to the Bottom-Right Corner */
 .hero-portrait-img {
-  width: 100%;
-  height: clamp(470px, 68vh, 650px);
+  width: auto;
+  height: clamp(540px, 84vh, 800px);
+  max-width: 50vw;
   object-fit: contain;
-  object-position: bottom center;
-  transform: translateX(-3%);
+  object-position: bottom right;
   display: block;
-  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-  filter: contrast(1.05) saturate(1.03) drop-shadow(0 15px 35px rgba(0, 0, 0, 0.7));
+  mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+  filter: contrast(1.05) saturate(1.03) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.75));
 }
 
 /* Floating Cluster Status Badge on the Photo */
 .hero-photo-tag {
   position: absolute;
-  bottom: 16px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
   padding: 7px 15px;
@@ -840,6 +870,7 @@ section[id] {
   gap: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
+  pointer-events: auto;
 }
 
 [data-theme="light"] .hero-photo-tag {
@@ -856,33 +887,30 @@ section[id] {
   box-shadow: 0 0 8px var(--accent);
 }
 
-/* --- Right Column: Floating Quote & Vertical Stats Positioned Lower Down --- */
-.hero-right-stats {
+/* --- Integrated Metrics & Tagline Strip on the Left --- */
+.hero-metrics-footer {
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  z-index: 4;
-  margin-top: auto;
-  justify-self: end;
-  padding-bottom: 16px;
+  gap: 18px;
 }
 
 /* Sparkle Floating Quote */
 .hero-sparkle-quote {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   line-height: 1.45;
   color: var(--text-secondary);
-  max-width: 260px;
 }
 
 .hero-sparkle-quote .sparkle-icon {
-  width: 28px;
-  height: 28px;
-  margin-top: 2px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
@@ -890,39 +918,40 @@ section[id] {
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   flex-shrink: 0;
   box-shadow: 0 0 10px var(--accent-subtle);
 }
 
-/* Vertical Stats Block matching Rayhan Aditya reference! */
+/* Horizontal 3-Column Metrics Strip */
 .hero-stat-block {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
 }
 
 .hero-stat-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-color);
+  padding-right: 16px;
+  border-right: 1px solid var(--border-color);
 }
 
 .hero-stat-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+  border-right: none;
+  padding-right: 0;
 }
 
 .hero-stat-num {
   font-family: var(--font-condensed);
-  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+  font-size: clamp(2.1rem, 3vw, 2.7rem);
   font-weight: 800;
   line-height: 0.9;
   color: var(--accent);
-  min-width: 60px;
   letter-spacing: -1px;
+  flex-shrink: 0;
 }
 
 .hero-stat-label {
@@ -1027,7 +1056,7 @@ section[id] {
   line-height: 1;
 }
 
-.project-title-sub h4 {
+.project-title-sub h3 {
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
@@ -1755,6 +1784,17 @@ section[id] {
 /* ==========================================================================
    12. RESPONSIVE DESIGN (Tablets & Mobile)
    ========================================================================== */
+@media (max-width: 1200px) {
+  .hero-left {
+    max-width: 540px;
+  }
+
+  .hero-portrait-img {
+    height: clamp(460px, 74vh, 640px);
+    max-width: 48vw;
+  }
+}
+
 @media (max-width: 1120px) {
   .topbar .container {
     display: flex;
@@ -1767,31 +1807,6 @@ section[id] {
 }
 
 @media (max-width: 1080px) {
-  .hero-poster-grid {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 28px;
-  }
-
-  .hero-right-stats {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    border-top: 1px solid var(--border-color);
-    padding-top: 24px;
-    padding-bottom: 0;
-  }
-
-  .hero-stat-block {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-  }
-
   .bento-poster-grid {
     grid-template-columns: 1fr;
   }
@@ -1803,6 +1818,40 @@ section[id] {
   .contact-poster-grid {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-poster {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding-top: 88px;
+    padding-bottom: 48px;
+  }
+
+  .hero-portrait-wrap {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: -1;
+    align-self: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .hero-portrait-img {
+    height: clamp(360px, 52vh, 480px);
+    max-width: 100%;
+    object-position: bottom center;
+  }
+
+  .hero-photo-tag {
+    bottom: 14px;
+  }
+
+  .hero-left {
+    max-width: 100%;
   }
 }
 
@@ -1833,46 +1882,14 @@ section[id] {
     padding: 64px 0;
   }
 
-  .hero-poster {
-    min-height: auto;
-    padding-top: 88px;
-    padding-bottom: 44px;
-  }
-
   .hero-giant-watermark {
     font-size: clamp(2.8rem, 15vw, 5.5rem);
     top: 82px;
     transform: translateX(-50%) scale(1, 1.4);
   }
 
-  .hero-poster-grid {
-    grid-template-columns: 1fr;
-    padding-top: 12px;
-    gap: 28px;
-  }
-
-  .hero-left {
-    padding-bottom: 0;
-  }
-
-  .hero-portrait-wrap {
-    order: -1;
-  }
-
   .hero-portrait-img {
     height: 380px;
-    transform: none;
-  }
-
-  .hero-right-stats {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .hero-stat-block {
-    flex-wrap: wrap;
-    gap: 20px;
   }
 
   .contact-poster-form-card {
@@ -1892,6 +1909,25 @@ section[id] {
     right: 20px;
     width: 40px;
     height: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-stat-block {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hero-stat-row {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding-right: 0;
+    padding-bottom: 12px;
+  }
+
+  .hero-stat-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 }
 
@@ -1921,5 +1957,19 @@ section[id] {
   .footer-poster .container {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
