@@ -230,22 +230,28 @@ document.addEventListener('DOMContentLoaded', () => {
           const offset = window.innerWidth <= 768 ? 64 : 80;
           const top = target.getBoundingClientRect().top + window.scrollY - offset;
           window.scrollTo({ top, behavior: 'smooth' });
-          if (this.id === 'download-cv') {
-            const msgField = document.getElementById('message');
-            const nameField = document.getElementById('name');
-            if (msgField && !msgField.value.trim()) {
-              msgField.value = 'Hi Hashan, I would like to request a copy of your CV.';
-            }
-            if (nameField) {
-              setTimeout(() => nameField.focus({ preventScroll: true }), 450);
-            }
-          }
         }
       } catch (err) {
         // Safe fallback
       }
     });
   });
+
+  /* ---------- 9b. Download CV Button Feedback ---------- */
+  const cvBtn = document.getElementById('download-cv');
+  if (cvBtn) {
+    let cvResetTimer;
+    cvBtn.addEventListener('click', () => {
+      const labelEl = cvBtn.querySelector('.btn-label');
+      if (labelEl) labelEl.textContent = 'CV Downloaded';
+      cvBtn.classList.add('downloaded');
+      clearTimeout(cvResetTimer);
+      cvResetTimer = setTimeout(() => {
+        if (labelEl) labelEl.textContent = 'Download CV';
+        cvBtn.classList.remove('downloaded');
+      }, 2500);
+    });
+  }
 
   /* ---------- 10. Floating Back-to-Top Button ---------- */
   const backToTop = document.getElementById('backToTop');
