@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- 3. Active Nav Link Tracking on Scroll ---------- */
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.topbar-nav a');
+  const navLinks = document.querySelectorAll('.topbar-nav a, .mobile-menu a');
 
   const updateActiveNav = () => {
     const scrollPos = window.scrollY + 180;
@@ -195,8 +195,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const scroll = window.scrollY;
       const heroSection = document.getElementById('hero');
       const heroHeight = heroSection ? heroSection.offsetHeight : 800;
-      const isMobile = window.innerWidth <= 768;
-      const scaleY = isMobile ? 1.4 : 1.55;
+      const vw = window.innerWidth;
+      const scaleY = vw <= 560 ? 1.35 : (vw <= 768 ? 1.4 : 1.55);
       const translateY = prefersReducedMotion ? 0 : scroll * 0.08;
 
       if (scroll < heroHeight) {
@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          const offset = 80;
+          const offset = window.innerWidth <= 768 ? 64 : 80;
           const top = target.getBoundingClientRect().top + window.scrollY - offset;
           window.scrollTo({ top, behavior: 'smooth' });
           if (this.id === 'download-cv') {
