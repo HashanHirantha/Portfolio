@@ -31,8 +31,8 @@
   --accent-solid-card: linear-gradient(145deg, #1d4ed8, #0f172a);
 
   /* Giant Watermark Color */
-  --watermark-color: rgba(30, 64, 175, 0.42);
-  --watermark-stroke: rgba(59, 130, 246, 0.65);
+  --watermark-color: rgba(59, 130, 246, 0.055);
+  --watermark-stroke: rgba(96, 165, 250, 0.16);
 
   /* Typography Colors */
   --text-primary: #f8fafc;
@@ -86,8 +86,8 @@
   --accent-border: rgba(225, 29, 72, 0.24);
   --accent-solid-card: linear-gradient(145deg, #9f1239, #3f0917);
 
-  --watermark-color: rgba(185, 28, 28, 0.45);
-  --watermark-stroke: rgba(225, 29, 72, 0.72);
+  --watermark-color: rgba(225, 29, 72, 0.055);
+  --watermark-stroke: rgba(251, 113, 133, 0.16);
 
   --text-accent: #fb7185;
   --border-hover: rgba(225, 29, 72, 0.45);
@@ -113,8 +113,8 @@
   --accent-border: rgba(37, 99, 235, 0.2);
   --accent-solid-card: linear-gradient(145deg, #1e40af, #1e293b);
 
-  --watermark-color: rgba(37, 99, 235, 0.16);
-  --watermark-stroke: rgba(37, 99, 235, 0.3);
+  --watermark-color: rgba(37, 99, 235, 0.045);
+  --watermark-stroke: rgba(37, 99, 235, 0.13);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -138,8 +138,8 @@
   --accent-border: rgba(225, 29, 72, 0.22);
   --accent-solid-card: linear-gradient(145deg, #9f1239, #3f0917);
 
-  --watermark-color: rgba(225, 29, 72, 0.14);
-  --watermark-stroke: rgba(225, 29, 72, 0.3);
+  --watermark-color: rgba(225, 29, 72, 0.045);
+  --watermark-stroke: rgba(225, 29, 72, 0.13);
   --text-accent: #e11d48;
   --border-hover: rgba(225, 29, 72, 0.4);
   --shadow-glow: 0 0 40px rgba(225, 29, 72, 0.12);
@@ -574,18 +574,27 @@ section[id] {
   overflow: hidden;
 }
 
-/* Giant "PORTFOLIO" Condensed Letters across the top background — Solid, Tall & Symmetrically Centered */
+.hero-poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 68% 58% at 52% 46%, var(--accent-subtle), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Giant "PORTFOLIO" Condensed Letters across the top background — High-Transparency Architectural Backdrop */
 .hero-giant-watermark {
   position: absolute;
-  top: clamp(92px, 11.5vh, 118px);
+  top: clamp(88px, 11vh, 112px);
   left: 50%;
-  transform: translateX(-50%) scale(1, 1.75);
+  transform: translateX(-50%) scale(1, 1.65);
   transform-origin: top center;
   font-family: var(--font-condensed);
-  font-size: clamp(3.6rem, 13.8vw, 15.2rem);
+  font-size: clamp(3.4rem, 12.8vw, 13.8rem);
   line-height: 0.9;
   letter-spacing: clamp(1px, 0.22vw, 5px);
-  font-weight: 900;
+  font-weight: 400;
   text-transform: uppercase;
   white-space: nowrap;
   pointer-events: none;
@@ -593,19 +602,21 @@ section[id] {
   user-select: none;
   text-align: center;
   color: var(--watermark-color);
-  -webkit-text-stroke: 1.5px var(--watermark-stroke);
-  text-shadow: 0 4px 60px rgba(0, 0, 0, 0.9), 0 0 80px var(--accent-glow);
+  -webkit-text-stroke: 1px var(--watermark-stroke);
+  text-shadow: none;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.32) 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.32) 78%, transparent 100%);
   transition: color 0.4s var(--ease), -webkit-text-stroke 0.4s var(--ease), opacity 0.25s ease-out;
 }
 
 [data-theme="light"] .hero-giant-watermark {
-  text-shadow: 0 10px 40px var(--accent-glow);
+  text-shadow: none;
 }
 
 /* Main Hero Grid: Balanced 3-Column Composition */
 .hero-poster-grid {
   display: grid;
-  grid-template-columns: minmax(380px, 1.15fr) minmax(290px, 1fr) minmax(210px, 0.72fr);
+  grid-template-columns: minmax(380px, 1.06fr) minmax(300px, 1fr) minmax(220px, 0.84fr);
   align-items: flex-end;
   gap: 24px;
   position: relative;
@@ -631,7 +642,7 @@ section[id] {
   font-size: clamp(2rem, 3.2vw, 3rem);
   color: var(--accent-light);
   line-height: 1;
-  margin-bottom: -6px;
+  margin-bottom: 4px;
   letter-spacing: 1px;
 }
 
@@ -643,11 +654,11 @@ section[id] {
 .hero-poster-name {
   font-family: var(--font-condensed);
   font-size: clamp(3.6rem, 6.2vw, 6.2rem);
-  line-height: 0.86;
+  line-height: 0.94;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #ffffff;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
 }
 
@@ -663,8 +674,8 @@ section[id] {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--accent);
-  line-height: 1.1;
-  margin-bottom: 8px;
+  line-height: 1.15;
+  margin-bottom: 10px;
 }
 
 /* Typed Subtitle with Cursor */
@@ -799,12 +810,13 @@ section[id] {
 /* Clean Transparent Cutout Mask - Preserves Full Blazer, University Crest & Hands */
 .hero-portrait-img {
   width: 100%;
-  height: clamp(440px, 64vh, 610px);
+  height: clamp(470px, 68vh, 650px);
   object-fit: contain;
   object-position: bottom center;
+  transform: translateX(-3%);
   display: block;
-  mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
   filter: contrast(1.05) saturate(1.03) drop-shadow(0 15px 35px rgba(0, 0, 0, 0.7));
 }
 
@@ -861,10 +873,10 @@ section[id] {
   align-items: flex-start;
   gap: 10px;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   line-height: 1.45;
-  color: var(--text-muted);
-  max-width: 245px;
+  color: var(--text-secondary);
+  max-width: 260px;
 }
 
 .hero-sparkle-quote .sparkle-icon {
@@ -951,7 +963,7 @@ section[id] {
 .project-poster-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #000;
 }
@@ -1246,7 +1258,7 @@ section[id] {
   background: var(--accent-solid-card);
   border-radius: var(--radius);
   border: 1px solid var(--accent-border);
-  padding: 36px 30px;
+  padding: 32px 28px;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-glow);
@@ -1362,6 +1374,7 @@ section[id] {
 .aux-items-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
   gap: 16px;
   flex: 1;
 }
@@ -1460,12 +1473,14 @@ section[id] {
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.35;
+  margin-top: 10px;
 }
 
 .blog-poster-desc {
   font-size: 0.85rem;
   color: var(--text-muted);
   line-height: 1.55;
+  margin-top: 10px;
 }
 
 .blog-poster-bottom {
@@ -1648,14 +1663,14 @@ section[id] {
 
 .form-success-alert {
   display: none;
-  padding: 16px;
+  padding: 18px 16px;
   border-radius: var(--radius-sm);
   background: rgba(16, 185, 129, 0.15);
   border: 1px solid #10b981;
   color: #10b981;
   font-size: 0.9rem;
   text-align: center;
-  margin-top: 16px;
+  margin-top: 0;
 }
 
 .form-success-alert.show {
@@ -1845,7 +1860,8 @@ section[id] {
   }
 
   .hero-portrait-img {
-    height: 360px;
+    height: 380px;
+    transform: none;
   }
 
   .hero-right-stats {

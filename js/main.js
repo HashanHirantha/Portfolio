@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const heroSection = document.getElementById('hero');
       const heroHeight = heroSection ? heroSection.offsetHeight : 800;
       const isMobile = window.innerWidth <= 768;
-      const scaleY = isMobile ? 1.4 : 1.75;
+      const scaleY = isMobile ? 1.4 : 1.65;
 
       if (scroll < heroHeight) {
         giantWatermark.style.transform = `translateX(-50%) translateY(${scroll * 0.08}px) scale(1, ${scaleY})`;
@@ -245,6 +245,16 @@ document.addEventListener('DOMContentLoaded', () => {
           const offset = 80;
           const top = target.getBoundingClientRect().top + window.scrollY - offset;
           window.scrollTo({ top, behavior: 'smooth' });
+          if (this.id === 'download-cv') {
+            const msgField = document.getElementById('message');
+            const nameField = document.getElementById('name');
+            if (msgField && !msgField.value.trim()) {
+              msgField.value = 'Hi Hashan, I would like to request a copy of your CV.';
+            }
+            if (nameField) {
+              setTimeout(() => nameField.focus({ preventScroll: true }), 450);
+            }
+          }
         }
       } catch (err) {
         // Safe fallback
