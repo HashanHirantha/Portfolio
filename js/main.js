@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
   window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
 
   /* ---------- 3. Active Nav Link Tracking on Scroll ---------- */
   const sections = document.querySelectorAll('section[id]');
@@ -72,6 +73,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const updateActiveNav = () => {
     const scrollPos = window.scrollY + 180;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+    if (atBottom && sections.length > 0) {
+      const lastId = sections[sections.length - 1].getAttribute('id');
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${lastId}`);
+      });
+      return;
+    }
 
     sections.forEach(sec => {
       const top = sec.offsetTop;
@@ -89,22 +99,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
   window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
 
   /* ---------- 4. Mobile Menu Toggle ---------- */
   const mobileToggle = document.getElementById('mobile-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
 
   if (mobileToggle && mobileMenu) {
+    const closeMobileMenu = () => {
+      mobileMenu.classList.remove('active');
+      mobileToggle.classList.remove('active');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
     mobileToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('active');
-      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+      const isOpen = mobileMenu.classList.toggle('active');
+      mobileToggle.classList.toggle('active', isOpen);
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('active');
-        document.body.style.overflow = '';
-      });
+      link.addEventListener('click', closeMobileMenu);
     });
   }
 
@@ -142,38 +159,45 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- 6. Theme Toggle: Dark / Light Mode ---------- */
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = document.getElementById('theme-icon');
+  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeIcon) themeIcon.textContent = theme === 'light' ? '🌙' : '☀️';
+    localStorage.setItem('portfolio-theme', theme);
+  };
+
+  applyTheme(savedTheme);
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      if (current === 'light') {
-        const prevPalette = localStorage.getItem('portfolio-palette') || 'blue';
-        applyPalette(prevPalette);
-        if (themeIcon) themeIcon.textContent = '☀️';
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        if (themeIcon) themeIcon.textContent = '🌙';
-      }
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light');
     });
   }
 
   /* ---------- 7. Parallax Watermark "PORTFOLIO" on Scroll ---------- */
   const giantWatermark = document.getElementById('giantWatermark');
   if (giantWatermark) {
-    window.addEventListener('scroll', () => {
+    const updateWatermark = () => {
       const scroll = window.scrollY;
       const heroSection = document.getElementById('hero');
       const heroHeight = heroSection ? heroSection.offsetHeight : 800;
+      const isMobile = window.innerWidth <= 768;
+      const scaleY = isMobile ? 1.4 : 1.75;
+
       if (scroll < heroHeight) {
-        const isMobile = window.innerWidth <= 768;
-        const scaleY = isMobile ? 1.45 : 1.85;
         giantWatermark.style.transform = `translateX(-50%) translateY(${scroll * 0.08}px) scale(1, ${scaleY})`;
         // Fade out as the user leaves the home page so it stays cleanly within the home hero
         giantWatermark.style.opacity = `${Math.max(0, 1 - (scroll / (heroHeight * 0.55)))}`;
       } else {
         giantWatermark.style.opacity = '0';
       }
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', updateWatermark, { passive: true });
+    window.addEventListener('resize', updateWatermark, { passive: true });
+    updateWatermark();
   }
 
   /* ---------- 8. Animated Stat Counters ---------- */
@@ -231,13 +255,15 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- 10. Floating Back-to-Top Button ---------- */
   const backToTop = document.getElementById('backToTop');
   if (backToTop) {
-    window.addEventListener('scroll', () => {
+    const toggleBackToTop = () => {
       if (window.scrollY > 500) {
         backToTop.classList.add('visible');
       } else {
         backToTop.classList.remove('visible');
       }
-    }, { passive: true });
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
 
     backToTop.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -264,18 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.style.display = 'block';
         if (formSuccess) formSuccess.classList.remove('show');
       }, 5000);
-    });
-  }
-
-  /* ---------- 12. CV Button Feedback ---------- */
-  const cvBtn = document.getElementById('download-cv');
-  if (cvBtn) {
-    cvBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
     });
   }
 
