@@ -984,6 +984,7 @@ section[id] {
 /* Mockup Container */
 .project-poster-media {
   position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -1023,9 +1024,8 @@ section[id] {
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   flex: 1;
-  gap: 14px;
+  gap: 12px;
 }
 
 .project-row-main {
@@ -1078,12 +1078,20 @@ section[id] {
   transform: translateX(6px);
 }
 
+.project-poster-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 /* Tech Badges */
 .project-poster-tags {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .tag-pill {
